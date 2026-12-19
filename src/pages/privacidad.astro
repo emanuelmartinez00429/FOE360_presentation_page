@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO } from '../data/sitio';
+---
+
+<BaseLayout title="Aviso de privacidad" description="Política de privacidad y tratamiento de consultas enviadas por correo o WhatsApp a SYS FOE.">
+  <section class="bg-canvas-light py-16 md:py-24">
+    <div class="mx-auto max-w-3xl px-6 md:px-8">
+      <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent uppercase">Legal</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-[-0.03em] text-ink-primary md:text-5xl">
+        Aviso de privacidad
+      </h1>
+      <p class="mt-3 text-sm text-ink-secondary">Última actualización: 2026-12-14</p>
+
+      <div class="mt-10 space-y-8 text-base leading-[1.7] text-ink-secondary">
+        <div>
+          <h2 class="text-xl font-semibold text-ink-primary">1. Datos recopilados en este sitio web</h2>
+          <p class="mt-2">
+            Este sitio ({SITIO.dominio}) es informativo y estático. No incluye cuentas de usuario, no almacena formularios en bases de datos y no utiliza cookies publicitarias ni de seguimiento entre sitios.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold text-ink-primary">2. Consultas enviadas por correo electrónico o WhatsApp</h2>
+          <p class="mt-2">
+            Cuando decides escribirnos por correo electrónico ({SITIO.correo}) o WhatsApp, los datos que incluyes voluntariamente (nombre, empresa, correo, teléfono y descripción de tu consulta) son recibidos y procesados a través de dichos canales únicamente para responder tu solicitud, preparar propuestas comerciales o brindar soporte.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold text-ink-primary">3. Uso, resguardo y eliminación</h2>
+          <p class="mt-2">
+            No vendemos ni compartimos tus datos de contacto con terceros con fines comerciales. Puedes solicitar en cualquier momento la corrección o eliminación de los datos enviados escribiendo a {SITIO.correo}.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

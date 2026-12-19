@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import ProductPreview from '../components/ProductPreview.astro';
+import ContactCtaBand from '../components/ContactCtaBand.astro';
+import { SITIO } from '../data/sitio';
+import { SERVICIOS } from '../data/servicios';
+import { PROYECTOS } from '../data/proyectos';
+import { PASOS_PROCESO } from '../data/proceso';
+
+const foe360 = PROYECTOS[0];
+const portalPesajes = PROYECTOS[1];
+---
+
+<BaseLayout title={SITIO.nombre} description={SITIO.descripcionDefault}>
+  <!-- 1. Hero — presentación corporativa visible desde HTML inicial -->
+  <section class="bg-canvas-light pt-16 pb-16 md:pt-28 md:pb-24">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+      <div class="mx-auto max-w-4xl md:text-center">
+        <h1 class="text-[40px] font-semibold leading-[1.04] tracking-[-0.035em] text-ink-primary sm:text-5xl md:text-[74px]">
+          Tecnología que impulsa tu empresa.
+        </h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.55] text-ink-secondary md:mx-auto md:mt-6 md:text-[21px]">
+          Desarrollamos software a medida, protegemos tus aplicaciones y conectamos tu infraestructura en Honduras y a distancia.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row md:justify-center">
+          <a
+            href="/contacto"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
+          >
+            <span>{SITIO.ctaPrincipal}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#proyectos"
+            class="inline-flex items-center justify-center rounded-full border border-hairline-light bg-canvas-light px-6 py-3.5 text-[15px] font-medium text-ink-primary transition-colors hover:bg-surface-light"
+          >
+            Conoce nuestro trabajo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Servicios principales — Bento Grid asimétrico con 4 iconos distintos y contraste AA (#0066CC) -->
+  <section class="bg-surface-light py-14 md:py-28">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent-surface uppercase">Servicios</p>
+          <h2 class="mt-2.5 max-w-2xl text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-primary md:text-[50px]">
+            Cuatro líneas claras para cada etapa de tu negocio.
+          </h2>
+        </div>
+        <a
+          href="/servicios"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-surface underline-offset-4 hover:underline md:text-base"
+        >
+          <span>Explorar servicios y alcance</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:mt-12 md:grid-cols-12 md:gap-6">
+        {SERVICIOS.map((servicio) => (
+          <article
+            class:list={[
+              'reveal-card flex flex-col justify-between rounded-3xl border border-hairline-light bg-canvas-light p-5 md:p-8',
+              servicio.destacadoBento ? 'md:col-span-7' : 'md:col-span-5',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4">
+                <ServiceIcon kind={servicio.icono} />
+                <span class="font-mono text-xs font-medium tracking-[0.04em] text-ink-secondary">
+                  {servicio.etiqueta}
+                </span>
+              </div>
+
+              <h3 class="mt-5 text-[21px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink-primary md:mt-6 md:text-[26px]">
+                {servicio.titulo}
+              </h3>
+              <p class="mt-2.5 text-[15px] leading-[1.55] text-ink-secondary md:mt-3 md:text-[17px]">
+                {servicio.resumenCorto}
+              </p>
+
+              {servicio.notaBento && (
+                <p class="mt-5 hidden rounded-xl border border-hairline-light bg-surface-light px-4 py-3 font-mono text-xs font-medium text-ink-secondary md:block">
+                  {servicio.notaBento}
+                </p>
+              )}
+            </div>
+
+            <div class="mt-5 pt-2 md:mt-7">
+              <a
+                href={`/servicios#${servicio.id}`}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
+              >
+                <span>Ver alcance</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Proyectos destacados — Banda oscura obsidiana, resultado antes que jerga técnica -->
+  <section id="proyectos" class="bg-canvas-dark py-16 text-dark-primary md:py-32">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent-dark uppercase">Proyectos</p>
+          <h2 class="mt-2.5 max-w-2xl text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-dark-primary md:text-[50px]">
+            Sistemas en uso real, mostrados sin rodeos.
+          </h2>
+        </div>
+        <a
+          href="/proyectos"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark underline-offset-4 hover:underline md:text-base"
+        >
+          <span>Ver todos los proyectos</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Caso 1: FOE 360 (texto izquierda, captura derecha) -->
+      <article class="mt-12 grid items-center gap-8 md:mt-16 md:grid-cols-12 md:gap-12">
+        <div class="min-w-0 space-y-4 md:col-span-5">
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent-dark uppercase">
+            {foe360.categoria}
+          </p>
+          <h3 class="text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-dark-primary md:text-[46px]">
+            {foe360.nombre}
+          </h3>
+          <p class="text-xl font-medium leading-[1.25] tracking-[-0.015em] text-dark-primary md:text-2xl">
+            {foe360.titularBeneficio}
+          </p>
+          <p class="text-base leading-[1.6] text-dark-secondary md:text-[17px]">
+            {foe360.resumenInicio}
+          </p>
+          <div class="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap">
+            <a
+              href={foe360.ctaHref}
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-canvas-light px-5 py-3 text-[15px] font-medium text-ink-primary transition-colors hover:bg-surface-light"
+            >
+              <span>{foe360.ctaTexto}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            {foe360.enlaceExterno && (
+              <a
+                href={foe360.enlaceExterno.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline-dark bg-surface-dark px-5 py-3 text-[15px] font-medium text-dark-primary transition-colors hover:border-zinc-600"
+              >
+                <span>Conocer FOE 360</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="min-w-0 md:col-span-7">
+          <ProductPreview
+            screenshot={foe360.screenshot}
+            alt={foe360.screenshotAlt}
+            caption={foe360.screenshotCaption}
+            placeholderTitle="Espacio listo · Captura de inicio de FOE 360 (16:9)"
+            placeholderNote={foe360.placeholderNota}
+            darkBezel={true}
+          />
+        </div>
+      </article>
+
+      <hr class="my-14 border-hairline-dark md:my-20" />
+
+      <!-- Caso 2: Portal de Pesajes y Recepción (captura real optimizada izquierda, texto derecha) -->
+      <article class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+        <div class="order-2 min-w-0 md:order-1 md:col-span-7">
+          <ProductPreview
+            screenshot={portalPesajes.screenshot}
+            alt={portalPesajes.screenshotAlt}
+            caption={portalPesajes.screenshotCaption}
+            darkBezel={true}
+          />
+        </div>
+
+        <div class="order-1 min-w-0 space-y-4 md:order-2 md:col-span-5">
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent-dark uppercase">
+            {portalPesajes.categoria}
+          </p>
+          <h3 class="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-dark-primary md:text-[42px]">
+            {portalPesajes.nombre}
+          </h3>
+          <p class="text-xl font-medium leading-[1.28] tracking-[-0.015em] text-dark-primary md:text-[22px]">
+            {portalPesajes.titularBeneficio}
+          </p>
+          <p class="text-base leading-[1.6] text-dark-secondary md:text-[17px]">
+            {portalPesajes.resumenInicio}
+          </p>
+          <div class="pt-3">
+            <a
+              href={portalPesajes.ctaHref}
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-canvas-light px-5 py-3 text-[15px] font-medium text-ink-primary transition-colors hover:bg-surface-light"
+            >
+              <span>{portalPesajes.ctaTexto}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Resumen de cómo trabajamos — Recorrido visual conectado -->
+  <section class="bg-canvas-light pt-16 pb-10 md:pt-28 md:pb-16">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent uppercase">Cómo trabajamos</p>
+          <h2 class="mt-2.5 max-w-2xl text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-primary md:text-[50px]">
+            Un recorrido claro desde la primera conversación.
+          </h2>
+        </div>
+        <a
+          href="/como-trabajamos"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline md:text-base"
+        >
+          <span>Ver proceso completo</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ol class="mt-10 grid gap-8 md:mt-14 md:grid-cols-4 md:gap-6">
+        {PASOS_PROCESO.map((paso, index) => (
+          <li class="relative flex gap-4 md:flex-col md:gap-4">
+            <div class="flex flex-col items-center md:flex-row md:items-center md:gap-3" aria-hidden="true">
+              <span
+                class:list={[
+                  'mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full md:mt-0',
+                  index === 0 ? 'bg-accent' : 'bg-ink-primary',
+                ]}
+              />
+              {index < PASOS_PROCESO.length - 1 && (
+                <span class="mt-2 h-full w-px bg-hairline-light md:mt-0 md:h-px md:w-full" />
+              )}
+              {index === PASOS_PROCESO.length - 1 && (
+                <span class="hidden md:block md:h-px md:w-full md:bg-hairline-light" />
+              )}
+            </div>
+            <div class="pb-2 md:pb-0">
+              <h3 class="text-lg font-semibold leading-[1.25] tracking-[-0.015em] text-ink-primary md:text-[21px]">
+                {paso.titulo}
+              </h3>
+              <p class="mt-2 text-[15px] leading-[1.55] text-ink-secondary md:text-base">
+                {paso.resumenInicio}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Contacto -->
+  <ContactCtaBand />
+</BaseLayout>

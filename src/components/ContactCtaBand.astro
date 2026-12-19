@@ -1,0 +1,52 @@
+---
+import { SITIO } from '../data/sitio';
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+}
+
+const {
+  heading = 'Construyamos tu próximo proyecto.',
+  subtitle = 'Escríbenos por correo o WhatsApp con tu idea o necesidad. Atendemos de forma presencial en Honduras y remota para toda la región.',
+} = Astro.props;
+---
+
+<section class="bg-canvas-light py-14 md:py-24">
+  <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+    <div class="rounded-[28px] border border-hairline-light bg-surface-light px-6 py-12 text-center sm:px-12 md:rounded-[32px] md:px-20 md:py-18">
+      <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent-surface uppercase">Contacto</p>
+      <h2 class="mx-auto mt-3 max-w-2xl text-[28px] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-primary sm:text-4xl md:text-[48px]">
+        {heading}
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-secondary md:text-lg">
+        {subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <a
+          href="/contacto"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
+        >
+          <span>{SITIO.ctaPrincipal}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={SITIO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full border border-hairline-light bg-canvas-light px-6 py-3.5 text-[15px] font-medium text-ink-primary transition-colors hover:bg-white/70"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+
+      <p class="mt-6 text-sm text-ink-secondary">
+        ¿Necesitas soporte técnico de FOE 360?{' '}
+        <a href="/contacto#soporte-producto" class="font-medium text-accent-surface underline-offset-2 hover:underline">
+          Ir al canal de soporte del producto →
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

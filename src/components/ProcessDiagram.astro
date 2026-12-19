@@ -1,0 +1,36 @@
+---
+// Diagrama responsivo del proceso de trabajo en cinco etapas.
+// Horizontal en escritorio (>= 768px), vertical en móvil.
+---
+
+<figure class="reveal-diagram rounded-3xl border border-hairline-light bg-surface-light p-4 md:p-6">
+  <picture>
+    <source
+      media="(min-width: 768px)"
+      srcset="/ilustraciones/proceso-escritorio.svg"
+      width="1040"
+      height="200"
+    />
+    <img
+      src="/ilustraciones/proceso-movil.svg"
+      width="340"
+      height="520"
+      alt="Diagrama del proceso de trabajo de SYS FOE en cinco etapas: Diagnóstico, Planificación, Diseño y desarrollo, Pruebas y seguridad, y Entrega y soporte."
+      loading="eager"
+      decoding="async"
+      class="mx-auto block h-auto w-full"
+    />
+  </picture>
+
+  <ol class="sr-only">
+    <li>Diagnóstico: identificación del problema operativo, contexto y objetivos verificables.</li>
+    <li>Planificación: definición de alcance por etapas, exclusiones y reglas de cambio.</li>
+    <li>Diseño y desarrollo: construcción incremental con entregas demostrables y revisables.</li>
+    <li>Pruebas y seguridad: verificación de criterios de aceptación y controles DevSecOps.</li>
+    <li>Entrega y soporte: puesta en marcha, documentación y acompañamiento posterior.</li>
+  </ol>
+
+  <figcaption class="mt-3 text-center font-mono text-xs text-ink-secondary">
+    Flujo de trabajo en cinco etapas: del diagnóstico inicial a la entrega y el soporte.
+  </figcaption>
+</figure>

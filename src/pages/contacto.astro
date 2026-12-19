@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO } from '../data/sitio';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacta a SYS FOE por correo o WhatsApp para desarrollo de software, modernización de escritorio, auditorías de seguridad o instalación de redes."
+>
+  <section class="bg-canvas-light pt-14 pb-12 md:pt-24 md:pb-20">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-8">
+      <p class="font-mono text-xs font-medium tracking-[0.08em] text-accent uppercase">Contacto</p>
+      <h1 class="mt-3 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink-primary md:text-[60px]">
+        Hablemos de tu proyecto.
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-[1.55] text-ink-secondary md:text-xl">
+        Atendemos consultas directamente por correo y WhatsApp, sin formularios largos ni intermediarios.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-surface-light py-14 md:py-24">
+    <div class="mx-auto max-w-[1200px] grid gap-6 px-6 md:grid-cols-12 md:px-8">
+      <!-- Canales directos -->
+      <div class="space-y-6 md:col-span-7">
+        <article class="rounded-3xl border border-hairline-light bg-canvas-light p-7 md:p-9">
+          <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">Canales directos</h2>
+          <p class="mt-2.5 text-base leading-relaxed text-ink-secondary">
+            Elige el canal que te resulte más práctico para contarnos qué necesitas resolver.
+          </p>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={`mailto:${SITIO.correo}?subject=Consulta%20de%20proyecto%20—%20SYS%20FOE`}
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
+            >
+              <span>Enviar correo ({SITIO.correo})</span>
+            </a>
+            <a
+              href={SITIO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-hairline-light bg-canvas-light px-6 py-3.5 text-[15px] font-medium text-ink-primary transition-colors hover:bg-surface-light"
+            >
+              Escribir por WhatsApp →
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs leading-relaxed text-ink-secondary">
+            Esta web no almacena formularios ni usa cookies de rastreo. Los datos que nos envíes por correo o WhatsApp se utilizan únicamente para responder tu consulta según nuestro{' '}
+            <a href="/privacidad" class="text-accent underline-offset-2 hover:underline">
+              aviso de privacidad
+            </a>.
+          </p>
+        </article>
+
+        <article id="soporte-producto" class="scroll-mt-24 rounded-3xl border border-hairline-light bg-canvas-light p-7 md:p-9">
+          <p class="font-mono text-xs font-medium tracking-[0.06em] text-accent uppercase">Soporte separado</p>
+          <h2 class="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink-primary">
+            ¿Buscas soporte para FOE 360?
+          </h2>
+          <p class="mt-2 text-[15px] leading-relaxed text-ink-secondary">
+            Si ya utilizas el sistema POS FOE 360 en tu comercio o necesitas asistencia operativa, indícalo en el asunto del correo o al escribir por WhatsApp para dirigirte directo al canal de soporte del producto.
+          </p>
+        </article>
+      </div>
+
+      <!-- Información útil + qué pasa después -->
+      <div class="space-y-6 md:col-span-5">
+        <article class="rounded-3xl border border-hairline-light bg-canvas-light p-7">
+          <h2 class="text-lg font-semibold text-ink-primary">Información útil para empezar</h2>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+            <li class="flex gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>Tipo de necesidad: desarrollo web, escritorio, auditoría de seguridad o instalación de redes.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>Breve contexto de tu operación actual y qué problema buscas resolver primero.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>Si tienes una fecha objetivo o ubicación en Honduras para visita en sitio.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-3xl border border-hairline-light bg-canvas-light p-7">
+          <h2 class="text-lg font-semibold text-ink-primary">Qué sucede después de escribirnos</h2>
+          <ol class="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
+            <li><strong class="font-medium text-ink-primary">1. Lectura directa:</strong> revisamos tu mensaje directamente con el equipo técnico.</li>
+            <li><strong class="font-medium text-ink-primary">2. Breve llamada o reunión:</strong> aclaramos dudas clave y confirmamos si somos el equipo adecuado.</li>
+            <li><strong class="font-medium text-ink-primary">3. Propuesta clara:</strong> entregamos alcance por etapas, tiempos y exclusiones por escrito.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

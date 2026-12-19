@@ -1,0 +1,46 @@
+---
+import type { ServiceIconKey } from '../data/servicios';
+
+interface Props {
+  kind: ServiceIconKey;
+}
+
+const { kind } = Astro.props;
+---
+
+<div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-light text-ink-primary" aria-hidden="true">
+  {kind === 'web' && (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+      <path d="M3 9h18" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="6.5" cy="6.5" r="0.95" fill="#0066CC" />
+      <circle cx="9.5" cy="6.5" r="0.95" fill="#6E6E73" />
+    </svg>
+  )}
+  {kind === 'desktop' && (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="4" width="18" height="12.5" rx="2.2" stroke="currentColor" stroke-width="1.75" />
+      <path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+      <rect x="7" y="8" width="4.5" height="4.5" rx="0.75" stroke="#0066CC" stroke-width="1.5" />
+    </svg>
+  )}
+  {kind === 'security' && (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 3 5 6v5.8c0 4.6 3 7.9 7 9.2 4-1.3 7-4.6 7-9.2V6l-7-3Z"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linejoin="round"
+      />
+      <path d="m9 12 2 2 4-4.2" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+  {kind === 'network' && (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="5.5" r="2.2" stroke="#0066CC" stroke-width="1.75" />
+      <circle cx="6" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.75" />
+      <circle cx="18" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.75" />
+      <path d="M12 7.7V12m0 0-4.7 3.8M12 12l4.7 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  )}
+</div>

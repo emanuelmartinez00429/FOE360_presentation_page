@@ -1,0 +1,68 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { GaleriaItem } from '../data/proyectos';
+
+interface Props {
+  items?: GaleriaItem[];
+  projectName: string;
+}
+
+const { items = [], projectName } = Astro.props;
+
+const TARGET_WIDTHS = [480, 640, 768, 1024, 1280, 1600, 1920] as const;
+
+// Calcula variantes adaptables sin reescalar capturas por encima de su resolución original.
+function getAvailableWidths(originalWidth: number): number[] {
+  if (originalWidth < 480) {
+    return [originalWidth];
+  }
+  const widths: number[] = TARGET_WIDTHS.filter((w) => w <= originalWidth);
+  if (originalWidth < 1920 && !widths.includes(originalWidth)) {
+    widths.push(originalWidth);
+    widths.sort((a, b) => a - b);
+  }
+  return widths;
+}
+
+// Renderiza únicamente vistas con captura asignada; si no hay ninguna, no ocupa espacio visible.
+const itemsConCaptura = items.filter(
+  (item): item is GaleriaItem & { screenshot: ImageMetadata } => Boolean(item.screenshot),
+);
+---
+
+{itemsConCaptura.length > 0 && (
+  <section aria-label={`Galería de vistas de ${projectName}`} class="space-y-4">
+    <h3 class="font-mono text-xs font-medium tracking-[0.06em] text-accent-dark uppercase">
+      Galería de pantallas
+    </h3>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {itemsConCaptura.map((item) => (
+        <figure class="min-w-0 overflow-hidden rounded-2xl border border-hairline-dark bg-surface-dark p-3">
+          <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-hairline-dark bg-canvas-dark">
+            <Picture
+              src={item.screenshot}
+              formats={['avif', 'webp']}
+              widths={getAvailableWidths(item.screenshot.width)}
+              sizes="(max-width: 639px) calc(100vw - 72px), (max-width: 767px) calc(100vw - 90px), (max-width: 1200px) calc(50vw - 72px), 528px"
+              quality={82}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              pictureAttributes={{ class: 'block h-full w-full' }}
+              class="block h-full w-full max-w-full object-cover object-top"
+            />
+          </div>
+          <figcaption class="space-y-1.5 px-1 pt-3 pb-1">
+            <p class="font-mono text-[11px] font-medium tracking-[0.04em] text-dark-secondary uppercase">
+              {item.caption}
+            </p>
+            <p class="text-base font-semibold leading-[1.3] text-dark-primary">{item.titulo}</p>
+            <p class="text-sm leading-[1.55] text-dark-secondary">{item.descripcion}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

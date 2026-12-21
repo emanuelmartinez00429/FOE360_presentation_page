@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 import { SITIO } from '../data/sitio';
 
 interface Props {
@@ -25,7 +26,7 @@ const {
 
       <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
         <a
-          href="/contacto"
+          href={ruta('/contacto')}
           class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
         >
           <span>{SITIO.ctaPrincipal}</span>
@@ -43,7 +44,7 @@ const {
 
       <p class="mt-6 text-sm text-ink-secondary">
         ¿Necesitas soporte técnico de FOE 360?{' '}
-        <a href="/contacto#soporte-producto" class="font-medium text-accent-surface underline-offset-2 hover:underline">
+        <a href={ruta('/contacto#soporte-producto')} class="font-medium text-accent-surface underline-offset-2 hover:underline">
           Ir al canal de soporte del producto →
         </a>
       </p>

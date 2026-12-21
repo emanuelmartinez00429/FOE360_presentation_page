@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 // Diagrama responsivo del proceso de trabajo en cinco etapas.
 // Horizontal en escritorio (>= 768px), vertical en móvil.
 ---
@@ -7,12 +8,12 @@
   <picture>
     <source
       media="(min-width: 768px)"
-      srcset="/ilustraciones/proceso-escritorio.svg"
+      srcset={ruta('/ilustraciones/proceso-escritorio.svg')}
       width="1040"
       height="200"
     />
     <img
-      src="/ilustraciones/proceso-movil.svg"
+      src={ruta('/ilustraciones/proceso-movil.svg')}
       width="340"
       height="520"
       alt="Diagrama del proceso de trabajo de SYS FOE en cinco etapas: Diagnóstico, Planificación, Diseño y desarrollo, Pruebas y seguridad, y Entrega y soporte."

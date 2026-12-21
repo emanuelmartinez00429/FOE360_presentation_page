@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { SERVICIOS, FAQ_CONTRATACION, type ServiceIconKey } from '../data/servicios';
@@ -47,7 +48,7 @@ const ILUSTRACIONES_SERVICIO: Record<ServiceIconKey, string> = {
               </div>
             </div>
             <a
-              href={servicio.proyectoRelacionado.href}
+              href={ruta(servicio.proyectoRelacionado.href)}
               class="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
             >
               <span>Caso relacionado: {servicio.proyectoRelacionado.nombre}</span>
@@ -61,7 +62,7 @@ const ILUSTRACIONES_SERVICIO: Record<ServiceIconKey, string> = {
             </p>
             <div class="reveal-illustration overflow-hidden rounded-2xl border border-hairline-light bg-surface-light lg:col-span-5">
               <img
-                src={ILUSTRACIONES_SERVICIO[servicio.icono]}
+                src={ruta(ILUSTRACIONES_SERVICIO[servicio.icono])}
                 width="420"
                 height="260"
                 alt=""

@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 import { NAVEGACION, SITIO } from '../data/sitio';
 import BrandLogo from './BrandLogo.astro';
 ---
@@ -7,7 +8,7 @@ import BrandLogo from './BrandLogo.astro';
   <div class="mx-auto max-w-[1200px] px-6 py-14 md:px-8 md:py-16">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="space-y-3 md:col-span-5">
-        <a href="/" class="inline-flex items-center transition-opacity hover:opacity-85" aria-label={`${SITIO.nombre} — Inicio`}>
+        <a href={ruta('/')} class="inline-flex items-center transition-opacity hover:opacity-85" aria-label={`${SITIO.nombre} — Inicio`}>
           <BrandLogo compact={false} />
         </a>
         <p class="font-mono text-xs font-medium text-accent">{SITIO.dominio}</p>
@@ -21,11 +22,11 @@ import BrandLogo from './BrandLogo.astro';
           <h2 class="text-sm font-semibold text-ink-primary">Navegación</h2>
           <ul class="mt-3 space-y-2.5">
             <li>
-              <a href="/" class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">Inicio</a>
+              <a href={ruta('/')} class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">Inicio</a>
             </li>
             {NAVEGACION.map((item) => (
               <li>
-                <a href={item.href} class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
+                <a href={ruta(item.href)} class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
                   {item.label}
                 </a>
               </li>
@@ -38,7 +39,7 @@ import BrandLogo from './BrandLogo.astro';
           <ul class="mt-3 space-y-2.5">
             <li>
               <a
-                href="/proyectos#foe-360"
+                href={ruta('/proyectos#foe-360')}
                 class="text-sm text-ink-secondary transition-colors hover:text-ink-primary"
               >
                 FOE 360 (caso técnico)
@@ -46,7 +47,7 @@ import BrandLogo from './BrandLogo.astro';
             </li>
             <li>
               <a
-                href="/contacto#soporte-producto"
+                href={ruta('/contacto#soporte-producto')}
                 class="text-sm text-ink-secondary transition-colors hover:text-ink-primary"
               >
                 Soporte de FOE 360
@@ -59,12 +60,12 @@ import BrandLogo from './BrandLogo.astro';
           <h2 class="text-sm font-semibold text-ink-primary">Legal</h2>
           <ul class="mt-3 space-y-2.5">
             <li>
-              <a href="/privacidad" class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
+              <a href={ruta('/privacidad')} class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
                 Aviso de privacidad
               </a>
             </li>
             <li>
-              <a href="/terminos" class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
+              <a href={ruta('/terminos')} class="text-sm text-ink-secondary transition-colors hover:text-ink-primary">
                 Términos de uso
               </a>
             </li>
@@ -77,7 +78,7 @@ import BrandLogo from './BrandLogo.astro';
       <p>© {SITIO.anio} {SITIO.nombre}. Todos los derechos reservados.</p>
       <p>
         Las consultas enviadas por correo y WhatsApp se rigen por nuestro{' '}
-        <a href="/privacidad" class="text-accent underline-offset-2 hover:underline">
+        <a href={ruta('/privacidad')} class="text-accent underline-offset-2 hover:underline">
           aviso de privacidad
         </a>.
       </p>

@@ -1,13 +1,14 @@
 ---
+import { ruta } from '../ruta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Página no encontrada" description="La ruta solicitada no existe en solutionsfoe.com.">
+<BaseLayout canonicalPath={ruta("/404.html")} title="Página no encontrada" description="La ruta solicitada no existe.">
   <section class="bg-canvas-light py-20 md:py-28">
     <div class="mx-auto max-w-xl px-6 text-center">
       <div class="mx-auto mb-8 max-w-[360px]">
         <img
-          src="/ilustraciones/error-404.svg"
+          src={ruta('/ilustraciones/error-404.svg')}
           width="360"
           height="200"
           alt=""
@@ -26,13 +27,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <div class="mt-8 flex justify-center gap-3">
         <a
-          href="/"
+          href={ruta('/')}
           class="inline-flex items-center rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
         >
           Volver al inicio
         </a>
         <a
-          href="/contacto"
+          href={ruta('/contacto')}
           class="inline-flex items-center rounded-full border border-hairline-light px-6 py-3 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-light"
         >
           Ir a contacto

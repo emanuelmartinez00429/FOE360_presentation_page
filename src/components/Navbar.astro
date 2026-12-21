@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 import { NAVEGACION, SITIO } from '../data/sitio';
 import BrandLogo from './BrandLogo.astro';
 
@@ -7,16 +8,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="nav-backdrop sticky top-0 z-40 border-b border-black/[0.08]">
   <div class="mx-auto flex h-[60px] max-w-[1200px] items-center justify-between gap-4 px-6 lg:h-[72px] lg:px-8">
-    <a href="/" class="inline-flex shrink-0 items-center whitespace-nowrap transition-opacity hover:opacity-85" aria-label={`${SITIO.nombre} — Inicio`}>
+    <a href={ruta('/')} class="inline-flex shrink-0 items-center whitespace-nowrap transition-opacity hover:opacity-85" aria-label={`${SITIO.nombre} — Inicio`}>
       <BrandLogo compact={true} />
     </a>
 
     <nav aria-label="Navegación principal" class="hidden items-center gap-6 lg:flex xl:gap-8">
       {NAVEGACION.map((item) => {
-        const active = currentPath === item.href;
+        const active = currentPath === ruta(item.href);
         return (
           <a
-            href={item.href}
+            href={ruta(item.href)}
             aria-current={active ? 'page' : undefined}
             class:list={[
               'whitespace-nowrap text-sm transition-colors',
@@ -31,7 +32,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <div class="hidden shrink-0 lg:block">
       <a
-        href="/contacto"
+        href={ruta('/contacto')}
         class="inline-flex items-center whitespace-nowrap rounded-full bg-ink-primary px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-black"
       >
         {SITIO.ctaPrincipal}
@@ -61,10 +62,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   >
     <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
       {NAVEGACION.map((item) => {
-        const active = currentPath === item.href;
+        const active = currentPath === ruta(item.href);
         return (
           <a
-            href={item.href}
+            href={ruta(item.href)}
             aria-current={active ? 'page' : undefined}
             class:list={[
               'rounded-xl px-3 py-3 text-base transition-colors',
@@ -78,7 +79,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
     <div class="mt-4 flex flex-col gap-2.5 border-t border-hairline-light pt-4">
       <a
-        href="/contacto"
+        href={ruta('/contacto')}
         class="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover"
       >
         {SITIO.ctaPrincipal}

@@ -1,4 +1,5 @@
 ---
+import { ruta } from '../ruta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITIO } from '../data/sitio';
 ---
@@ -48,7 +49,7 @@ import { SITIO } from '../data/sitio';
 
           <p class="mt-5 text-xs leading-relaxed text-ink-secondary">
             Esta web no almacena formularios ni usa cookies de rastreo. Los datos que nos envíes por correo o WhatsApp se utilizan únicamente para responder tu consulta según nuestro{' '}
-            <a href="/privacidad" class="text-accent underline-offset-2 hover:underline">
+            <a href={ruta('/privacidad')} class="text-accent underline-offset-2 hover:underline">
               aviso de privacidad
             </a>.
           </p>
